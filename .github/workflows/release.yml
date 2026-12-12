@@ -46,6 +46,19 @@ jobs:
           PYINSTALLER_COMPILE_BOOTLOADER: '1'
         run: python -m pip install --no-binary pyinstaller "pyinstaller==${{ env.PYINSTALLER_VERSION }}"
 
+      - name: Check the bootloader is not the prebuilt one
+        shell: pwsh
+        run: |
+          python -m pip download --no-deps --only-binary :all: -d prebuilt "pyinstaller==${{ env.PYINSTALLER_VERSION }}"
+          Expand-Archive (Get-ChildItem prebuilt\*.whl)[0].FullName -DestinationPath prebuilt\wheel
+          $installed = python -c "import PyInstaller, os; print(os.path.dirname(PyInstaller.__file__))"
+          foreach ($exe in 'run.exe','runw.exe') {
+            $a = (Get-FileHash "$installed\bootloader\Windows-64bit-intel\$exe").Hash
+            $b = (Get-FileHash "prebuilt\wheel\PyInstaller\bootloader\Windows-64bit-intel\$exe").Hash
+            "$exe built=$a prebuilt=$b"
+            if ($a -eq $b) { throw "$exe is the prebuilt bootloader; compiling from source failed" }
+          }
+
       - name: Build (one-folder, no UPX, version info and icon)
         run: python -m PyInstaller --clean --noconfirm packaging/FileIntegrityTimeline.spec
 
