@@ -1,5 +1,7 @@
 # FileIntegrityTimeline
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/yotam1001)
+
 **Find out when files in your archives changed.** Save a trusted SHA-256 baseline of one or more folders, then rescan later to see which files were added, went missing, or changed bytes. The desktop interface shows a scan history and opens a standalone HTML report. Source files are only read.
 
 This is an integrity **detection** tool. It does not know whether a change was intentional, identify the cause of corruption, restore files, or replace a backup.
